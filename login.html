@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en" data-default-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login – U PARK</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@200;400;500;600;700&family=Krona+One&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/login.css" />
+  <link rel="stylesheet" href="css/theme.css" />
+  <script src="js/core/Storage.js"></script>
+  <script src="js/core/Api.js"></script>
+  <script src="js/core/ThemeManager.js"></script>
+</head>
+<body class="login-page">
+  <div class="login-top">
+    <a href="index.html" class="back-link">← Back to home</a>
+    <button type="button" class="theme-switch" data-theme-toggle aria-pressed="true" aria-label="Switch to light mode">
+      <span class="theme-switch__knob"></span>
+    </button>
+  </div>
+
+  <main class="login">
+    <!-- Login panel (left) -->
+    <section class="login-panel" aria-labelledby="login-title">
+      <header class="login-panel__header">
+        <h1 id="login-title">Welcome Back</h1>
+        <p>Sign in to your account</p>
+      </header>
+
+      <form id="login-form" class="login-form" novalidate>
+        <div class="field">
+          <label for="email">Email</label>
+          <input id="email" name="email" type="email" autocomplete="username" placeholder="Example@gmail.com" />
+          <span class="field-error" data-error-for="email"></span>
+        </div>
+
+        <div class="field">
+          <label for="password">Password</label>
+          <div class="password-wrap">
+            <input id="password" name="password" type="password" autocomplete="current-password" placeholder="••••••••••••" />
+            <button type="button" class="password-toggle" aria-label="Show password">Show</button>
+          </div>
+          <span class="field-error" data-error-for="password"></span>
+        </div>
+
+        <div class="login-form__actions">
+          <button type="submit" class="btn btn--primary btn--block">Login</button>
+          <a href="#" class="forgot-link">Forgot your password?</a>
+        </div>
+      </form>
+
+      <p class="demo-hint">Demo account: <strong>admin@upark.com</strong> / <strong>upark123</strong></p>
+    </section>
+
+    <!-- Brand panel (right) -->
+    <section class="brand-panel" aria-label="About U Park">
+      <p class="brand-panel__logo">U Park</p>
+      <p class="brand-panel__tagline">Find your perfect spot. Secure your parking in seconds.</p>
+      <img class="brand-panel__image" src="assets/images/parking-lot.png"
+           alt="Illustration of a small parking lot with three cars and a parking sign" width="695" height="409" />
+    </section>
+  </main>
+
+  <script src="js/core/Component.js"></script>
+  <script src="js/components/ThemeToggle.js"></script>
+  <script src="js/core/Toast.js"></script>
+  <script src="js/core/FormValidator.js"></script>
+  <script src="js/models/AuthService.js"></script>
+  <script src="js/components/LoginForm.js"></script>
+  <script src="js/pages/login.js"></script>
+</body>
+</html>

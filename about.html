@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en" data-default-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About U PARK – Who We Are</title>
+  <meta name="description" content="Learn about U PARK, the free web-based campus parking guidance system, and meet the team behind it." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@200;400;500;600;700&family=Krona+One&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/landing.css" />
+  <link rel="stylesheet" href="css/about.css" />
+  <link rel="stylesheet" href="css/theme.css" />
+  <script src="js/core/Storage.js"></script>
+  <script src="js/core/Api.js"></script>
+  <script src="js/core/ThemeManager.js"></script>
+</head>
+<body class="landing about-page">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- ========== NAVIGATION ========== -->
+  <header class="nav" id="navbar">
+    <div class="nav__brand">
+      <button type="button" class="theme-switch" data-theme-toggle aria-pressed="true" aria-label="Switch to light mode">
+        <span class="theme-switch__knob"></span>
+      </button>
+      <a href="index.html" class="nav__name" aria-label="U PARK home">U PARK</a>
+    </div>
+    <button class="nav__toggle" type="button" aria-controls="nav-links" aria-expanded="false" aria-label="Open menu">
+      <span></span><span></span><span></span>
+    </button>
+    <nav class="nav__links" id="nav-links" aria-label="Main">
+      <a href="index.html">HOME</a>
+      <a href="about.html" class="is-active" aria-current="page">ABOUT</a>
+      <a href="login.html" class="nav__login" id="nav-login">LOGIN</a>
+    </nav>
+  </header>
+
+  <main id="main" class="about">
+    <header class="about__intro reveal">
+      <p class="about__eyebrow">About U Park</p>
+      <h1>Who We Are</h1>
+      <p>U Park is a web-based parking system developed to reduce parking congestion inside the university. During peak hours, drivers often circle the campus looking for an available space, which slows traffic near the entrance and makes the road less safe for students and pedestrians.</p>
+      <p>To solve this, U Park guides drivers to available parking spaces as soon as they enter. A display screen at the front gate shows how many spaces are free in each area, and a website lets drivers check availability before leaving home. Campus security personnel record vehicle entry and exit, and they use the university’s CCTV footage to verify which spaces are occupied and update the system. This keeps the information on the screen and website accurate.</p>
+      <p>U Park is developed by a team of BSIT students from Section 2102 who experience campus parking problems firsthand. We built this system to help drivers save time, keep entrances free of traffic, and promote organized and safe parking for everyone in the university.</p>
+    </header>
+
+    <section class="about__block reveal" aria-labelledby="mission-title">
+      <h2 id="mission-title">Mission and Vision</h2>
+      <h3>Mission</h3>
+      <p>To provide a web-based parking system that guides drivers to available parking spaces upon entry through a gate display screen and a website, while helping campus security personnel record vehicle entry and exit and keep parking space status updated, so that traffic congestion is reduced and parking inside the university stays organized and safe.</p>
+      <h3>Vision</h3>
+      <p>A university campus where drivers never have to circle around looking for a space, where entrances stay free of traffic buildup, and where pedestrians and students can move safely because every vehicle is parked in its proper place.</p>
+    </section>
+
+    <section class="about__block reveal" aria-labelledby="problem-title">
+      <h2 id="problem-title">Problem &amp; Solution</h2>
+      <h3>Problem</h3>
+      <p>During peak hours, drivers circle the campus looking for an open space. This slows traffic near the entrance, wastes time, and makes the road less safe for students walking nearby. Some cars also end up parked carelessly, blocking others and causing arguments between drivers.</p>
+      <h3>Solution</h3>
+      <p>U Park tells drivers where to go the moment they arrive. A screen at the front gate shows which areas have free spaces, and the website lets drivers check before they leave home. Security personnel keep the information accurate and can flag improperly parked vehicles. Drivers spend less time searching, the entrance keeps moving, and parking stays organized.</p>
+    </section>
+
+    <section class="about__block reveal" aria-labelledby="how-title">
+      <h2 id="how-title">How U Park Works</h2>
+      <ol class="steps">
+        <li><b>Check</b><span>Open the website or look at the gate screen to see how many spots are free in Area 1, Area 2 and Area 3.</span></li>
+        <li><b>Park</b><span>Open the live map of an area to see exactly which slots are taken, then drive straight to a free one.</span></li>
+        <li><b>Record</b><span>Security personnel log the plate number, type and time in and out, so the map stays accurate.</span></li>
+        <li><b>Report</b><span>Spotted an accident or a blocked slot? Send a report from the home page and the admin team will act on it.</span></li>
+      </ol>
+      <p class="about__free"><b>Free for everyone.</b> Parking in U Park has no parking fee. Any driver can check the live map without logging in, and no payment is ever required.</p>
+    </section>
+
+    <section class="about__team" aria-labelledby="team-title">
+      <h2 id="team-title" class="reveal">Meet the Team!</h2>
+      <p class="reveal">We’re a team of students from Section 2102 who built U Park to solve a problem we see on campus every day.</p>
+      <div class="team-grid">
+        <article class="team-card reveal">
+          <div class="team-card__avatar" data-photo="guinhawa"><span>ZG</span></div>
+          <h3>Guinhawa, Zairah Mae A.</h3>
+          <p>Project Leader</p>
+        </article>
+        <article class="team-card reveal">
+          <div class="team-card__avatar" data-photo="hernandez"><span>RH</span></div>
+          <h3>Hernandez, Roslyn C.</h3>
+          <p>System Analyst</p>
+        </article>
+        <article class="team-card reveal">
+          <div class="team-card__avatar" data-photo="juliano"><span>RJ</span></div>
+          <h3>Juliano, Rachelle Ann F.</h3>
+          <p>UI/UX Designer</p>
+        </article>
+        <article class="team-card reveal">
+          <div class="team-card__avatar" data-photo="medina"><span>MM</span></div>
+          <h3>Medina, Mary Gladys D.</h3>
+          <p>Developer</p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer" id="contact">
+    <div class="footer__inner">
+      <h2 class="footer__brand">U Park</h2>
+      <p class="footer__lead"><strong>The Perfect Spot Is Just a Step Away.</strong><br />
+        A smarter way to find and monitor available parking spaces. Making parking easier and more convenient for everyone.</p>
+
+      <div class="footer__cols">
+        <nav aria-label="Quick links">
+          <h3>Quick Links</h3>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="index.html#areas">Parking Areas</a></li>
+            <li><a href="index.html#report">Submit a Report</a></li>
+          </ul>
+        </nav>
+        <address>
+          <h3>Contact Us</h3>
+          <p>Email: <a href="mailto:batstate-u.upark@gmail.com">batstate-u.upark@gmail.com</a></p>
+          <p>Location: Golden Country Homes, Alangilan Batangas, Philippines 4200</p>
+          <p><a href="tel:+639175710224">+639175710224</a></p>
+          <p>We're here to help!</p>
+        </address>
+      </div>
+      <p class="footer__copy">© <span id="year"></span> U Park · Object-Oriented Programming Project</p>
+    </div>
+  </footer>
+
+  <script src="js/core/Component.js"></script>
+  <script src="js/core/Toast.js"></script>
+  <script src="js/models/AuthService.js"></script>
+  <script src="js/components/ThemeToggle.js"></script>
+  <script src="js/components/Navbar.js"></script>
+  <script src="js/pages/about.js"></script>
+</body>
+</html>

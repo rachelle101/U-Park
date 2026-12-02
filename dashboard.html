@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard – U PARK</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@200;400;500;600;700&family=Krona+One&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/map.css" />
+  <link rel="stylesheet" href="css/dashboard.css" />
+  <link rel="stylesheet" href="css/theme.css" />
+  <script src="js/core/Storage.js"></script>
+  <script src="js/core/Api.js"></script>
+  <script src="js/core/ThemeManager.js"></script>
+</head>
+<body class="dash">
+  <!-- ========== HEADER ========== -->
+  <header class="dash-header">
+    <button type="button" class="theme-switch" data-theme-toggle aria-pressed="false" aria-label="Switch theme"><span class="theme-switch__knob"></span></button>
+    <a href="index.html" class="dash-header__brand">U Park</a>
+    <nav class="dash-nav" aria-label="Dashboard">
+      <a href="#dashboard" class="dash-nav__link" data-view="dashboard">Dashboard</a>
+      <a href="#reports" class="dash-nav__link" data-view="reports">Reports <span class="dash-nav__badge" id="reports-badge" hidden>0</span></a>
+      <button type="button" class="dash-nav__link dash-nav__logout" id="logout-button">Log out</button>
+    </nav>
+  </header>
+
+  <main class="dash-main">
+    <!-- ===== VIEW: DASHBOARD ===== -->
+    <div data-page-view="dashboard">
+      <section class="carousel" id="area-carousel" aria-label="Parking areas" tabindex="0">
+        <!-- Filled by AreaCarousel.js -->
+      </section>
+
+      <section class="panel map-panel" aria-labelledby="map-title">
+        <div class="map-panel__head">
+          <h2 id="map-title">Area 1</h2>
+          <ul class="legend" aria-label="Map legend">
+            <li><span class="legend__swatch legend__swatch--free"></span>Available</li>
+            <li><span class="legend__swatch legend__swatch--taken"></span>Occupied</li>
+          </ul>
+        </div>
+
+        <div class="map-panel__body">
+          <form class="vehicle-form" id="add-vehicle-form" novalidate>
+            <h3>Add Vehicle</h3>
+            <div class="field">
+              <label for="vehicle-type">Type</label>
+              <select id="vehicle-type" name="type">
+                <option value="">Choose type</option>
+              </select>
+              <span class="field-error" data-error-for="type"></span>
+            </div>
+            <div class="field">
+              <label for="vehicle-spot">Spot No.</label>
+              <select id="vehicle-spot" name="spot"></select>
+              <span class="field-error" data-error-for="spot"></span>
+            </div>
+            <div class="field">
+              <label for="vehicle-plate">Plate No.</label>
+              <input id="vehicle-plate" name="plate" type="text" maxlength="9" placeholder="ABC 1234" autocomplete="off" />
+              <span class="field-error" data-error-for="plate"></span>
+            </div>
+            <button type="submit" class="vehicle-form__submit">ADD</button>
+          </form>
+
+          <div class="map-scroll">
+            <div class="parking-map" id="parking-map" aria-label="Parking spots map">
+              <!-- Filled by ParkingMap.js -->
+            </div>
+          </div>
+        </div>
+        <p class="map-panel__hint">Tip: click a free spot to select it, or an occupied spot to see details and check the vehicle out.</p>
+      </section>
+
+      <section class="panel history" id="history" aria-labelledby="history-title">
+        <div class="history__title">
+          <h2 id="history-title">Parking History</h2>
+        </div>
+        <div class="history__tools">
+          <label class="visually-hidden" for="history-search">Search history</label>
+          <input id="history-search" class="history__search" type="search" placeholder="Search plate, area or spot…" />
+          <label class="visually-hidden" for="history-status">Filter by status</label>
+          <select id="history-status" class="history__select">
+            <option value="all">All status</option>
+            <option value="parked">Parked now</option>
+            <option value="out">Checked out</option>
+          </select>
+          <span class="history__count" aria-live="polite">0 records</span>
+        </div>
+        <div class="history__scroll">
+          <table class="history__table">
+            <thead>
+              <tr>
+                <th scope="col" data-col="plate"><button type="button" class="sort" data-sort="plate">Plate Number<span class="sort__arrow" aria-hidden="true"></span></button></th>
+                <th scope="col" data-col="type"><button type="button" class="sort" data-sort="type">Type<span class="sort__arrow" aria-hidden="true"></span></button></th>
+                <th scope="col" data-col="timeIn"><button type="button" class="sort" data-sort="timeIn">Time In<span class="sort__arrow" aria-hidden="true"></span></button></th>
+                <th scope="col" data-col="area"><button type="button" class="sort" data-sort="area">Area<span class="sort__arrow" aria-hidden="true"></span></button></th>
+                <th scope="col" data-col="spot"><button type="button" class="sort" data-sort="spot">Spot No.<span class="sort__arrow" aria-hidden="true"></span></button></th>
+                <th scope="col" data-col="timeOut"><button type="button" class="sort" data-sort="timeOut">Time Out<span class="sort__arrow" aria-hidden="true"></span></button></th>
+                <th scope="col">Actions</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+
+    <!-- ===== VIEW: REPORTS ===== -->
+    <section class="panel reports" id="view-reports" data-page-view="reports" hidden aria-labelledby="reports-title">
+      <div class="reports__head">
+        <h2 id="reports-title">Incident Reports</h2>
+        <div class="filters" role="group" aria-label="Filter reports">
+          <button type="button" class="filter is-active" data-filter="all">All</button>
+          <button type="button" class="filter" data-filter="open">Open</button>
+          <button type="button" class="filter" data-filter="resolved">Resolved</button>
+        </div>
+      </div>
+      <div class="reports__list"></div>
+    </section>
+
+    </main>
+
+  <div class="modal" id="modal" hidden></div>
+
+  <script src="js/core/Component.js"></script>
+  <script src="js/core/Toast.js"></script>
+  <script src="js/core/FormValidator.js"></script>
+  <script src="js/models/Vehicle.js"></script>
+  <script src="js/models/ParkingSpot.js"></script>
+  <script src="js/models/ParkingArea.js"></script>
+  <script src="js/models/ParkingLot.js"></script>
+  <script src="js/models/ReportService.js"></script>
+  <script src="js/models/AuthService.js"></script>
+  <script src="js/components/Modal.js"></script>
+  <script src="js/components/ThemeToggle.js"></script>
+  <script src="js/components/AreaLayout.js"></script>
+  <script src="js/components/ParkingMap.js"></script>
+  <script src="js/components/AreaCarousel.js"></script>
+  <script src="js/components/AddVehicleForm.js"></script>
+  <script src="js/components/HistoryTable.js"></script>
+  <script src="js/components/ReportsView.js"></script>
+  <script src="js/pages/dashboard.js"></script>
+</body>
+</html>

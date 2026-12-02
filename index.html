@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en" data-default-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>U PARK – Find a Parking Spot in Seconds</title>
+  <meta name="description" content="U PARK helps you find and monitor available parking spaces in real time." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@200;400;500;600;700&family=Krona+One&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/map.css" />
+  <link rel="stylesheet" href="css/landing.css" />
+  <link rel="stylesheet" href="css/theme.css" />
+  <script src="js/core/Storage.js"></script>
+  <script src="js/core/Api.js"></script>
+  <script src="js/core/ThemeManager.js"></script>
+</head>
+<body class="landing">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- Decorative red glows (from the Figma design) -->
+  <div class="glows" aria-hidden="true">
+    <div class="glow glow--left"></div>
+    <div class="glow glow--right"></div>
+  </div>
+
+  <!-- ========== NAVIGATION ========== -->
+  <header class="nav" id="navbar">
+    <div class="nav__brand">
+      <button type="button" class="theme-switch" data-theme-toggle aria-pressed="true" aria-label="Switch to light mode">
+        <span class="theme-switch__knob"></span>
+      </button>
+      <a href="#home" class="nav__name" aria-label="U PARK home">U PARK</a>
+    </div>
+    <button class="nav__toggle" type="button" aria-controls="nav-links" aria-expanded="false" aria-label="Open menu">
+      <span></span><span></span><span></span>
+    </button>
+    <nav class="nav__links" id="nav-links" aria-label="Main">
+      <a href="#home">HOME</a>
+      <a href="about.html">ABOUT</a>
+      <a href="login.html" class="nav__login" id="nav-login">LOGIN</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <!-- ========== HERO ========== -->
+    <section class="hero" id="home">
+      <h1 class="hero__title"><span class="hero__u">U</span>PARK</h1>
+      <p class="hero__tagline">Running late? Tired of circling the block? Find a spot in seconds!</p>
+      <img class="hero__car" src="assets/images/hero-car.png" alt="Red sports car parked inside a marked parking space" width="1746" height="676" />
+    </section>
+
+    <!-- ========== LIVE AVAILABILITY ========== -->
+    <section class="availability reveal" id="availability" aria-labelledby="availability-title">
+      <h2 class="visually-hidden" id="availability-title">Live parking availability</h2>
+      <div class="stats-panel" id="stats-panel" aria-live="polite">
+        <!-- Filled by StatsPanel.js -->
+      </div>
+      <p class="availability__note"><span class="live-dot" aria-hidden="true"></span> Live count — updates whenever a vehicle parks or leaves.</p>
+    </section>
+
+    <!-- ========== ABOUT / FEATURES ========== -->
+    <section class="showcase" id="areas" aria-labelledby="areas-title">
+      <div class="showcase__glow" aria-hidden="true"></div>
+      <div class="showcase__floor" aria-hidden="true"></div>
+      <img class="showcase__car" src="assets/images/red-car-side.png" alt="" width="1749" height="594" />
+
+      <h2 class="showcase__title reveal" id="areas-title">Choose a parking area</h2>
+      <div class="glass-cards">
+        <button type="button" class="glass-card area-tab reveal" data-area="1" aria-label="Open Area 1 parking map">
+          <span class="glass-card__num">01</span>
+          <span class="area-tab__tag" data-status>Checking…</span>
+          <h3>Area 1</h3>
+          <p>Curved driveway with trees, near the main entrance.</p>
+          <span class="area-tab__big"><strong data-avail>–</strong><small>of <span data-total>–</span> spots free</small></span>
+          <span class="area-tab__bar" aria-hidden="true"><i data-bar></i></span>
+          <span class="area-tab__go">View Open lot map <b aria-hidden="true">→</b></span>
+        </button>
+        <button type="button" class="glass-card area-tab reveal" data-area="2" aria-label="Open Area 2 parking map">
+          <span class="glass-card__num">02</span>
+          <span class="area-tab__tag" data-status>Checking…</span>
+          <h3>Area 2</h3>
+          <p>Spots around the garden fountain, easy to spot from the road.</p>
+          <span class="area-tab__big"><strong data-avail>–</strong><small>of <span data-total>–</span> spots free</small></span>
+          <span class="area-tab__bar" aria-hidden="true"><i data-bar></i></span>
+          <span class="area-tab__go">View Courtyard map <b aria-hidden="true">→</b></span>
+        </button>
+        <button type="button" class="glass-card area-tab reveal" data-area="3" aria-label="Open Area 3 parking map">
+          <span class="glass-card__num">03</span>
+          <span class="area-tab__tag" data-status>Checking…</span>
+          <h3>Area 3</h3>
+          <p>Long rows right beside the CICS building.</p>
+          <span class="area-tab__big"><strong data-avail>–</strong><small>of <span data-total>–</span> spots free</small></span>
+          <span class="area-tab__bar" aria-hidden="true"><i data-bar></i></span>
+          <span class="area-tab__go">View CICS building map <b aria-hidden="true">→</b></span>
+        </button>
+      </div>
+    </section>
+
+    <!-- ========== SUBMIT REPORT ========== -->
+    <section class="report" id="report" aria-labelledby="report-title">
+      <div class="report__cta reveal">
+        <h2 id="report-title" class="visually-hidden">Submit a report</h2>
+        <p class="report__lead">Saw an accident or a blocked spot? Let the admin team know.</p>
+        <button type="button" class="report-open" id="report-open" aria-haspopup="dialog" aria-controls="report-modal">Submit Report</button>
+      </div>
+      <img class="report__image reveal" src="assets/images/parking-incident.png"
+           alt="Illustration of a minor car accident inside a parking lot" width="720" height="470" />
+    </section>
+
+  </main>
+
+  <!-- ========== FOOTER ========== -->
+  <footer class="footer" id="contact">
+    <div class="footer__inner">
+      <h2 class="footer__brand">U Park</h2>
+      <p class="footer__lead"><strong>The Perfect Spot Is Just a Step Away.</strong><br />
+        A smarter way to find and monitor available parking spaces. Making parking easier and more convenient for everyone.</p>
+
+      <div class="footer__cols">
+        <nav aria-label="Quick links">
+          <h3>Quick Links</h3>
+          <ul>
+            <li><a href="#home">Home</a></li>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="#areas">Parking Areas</a></li>
+            <li><a href="#report">Submit a Report</a></li>
+          </ul>
+        </nav>
+        <address>
+          <h3>Contact Us</h3>
+          <p>Email: <a href="mailto:batstate-u.upark@gmail.com">batstate-u.upark@gmail.com</a></p>
+          <p>Location: Golden Country Homes, Alangilan Batangas, Philippines 4200</p>
+          <p><a href="tel:+639175710224">+639175710224</a></p>
+          <p>We're here to help!</p>
+        </address>
+      </div>
+      <p class="footer__copy">© <span id="year"></span> U Park · Object-Oriented Programming Project</p>
+    </div>
+  </footer>
+
+  <!-- Pop-ups live outside <main> so nothing on the page can cover them -->
+  <!-- Live parking map (opens when an Area tab is clicked) -->
+  <div class="map-modal" id="map-modal" hidden>
+    <div class="map-modal__backdrop" data-map-close></div>
+    <section class="map-dialog" role="dialog" aria-modal="true" aria-labelledby="map-dialog-title">
+      <button type="button" class="map-dialog__close" data-map-close aria-label="Close map">×</button>
+      <header class="map-dialog__head">
+        <div>
+          <p class="map-dialog__live"><span class="live-dot" aria-hidden="true"></span> Live parking map</p>
+          <h2 id="map-dialog-title">Area 1</h2>
+        </div>
+        <div class="map-dialog__tabs" role="tablist" aria-label="Parking areas">
+          <button type="button" role="tab" data-area="1">Area 1</button>
+          <button type="button" role="tab" data-area="2">Area 2</button>
+          <button type="button" role="tab" data-area="3">Area 3</button>
+        </div>
+      </header>
+      <div class="map-dialog__bar">
+        <div class="map-dialog__stats" aria-live="polite">
+          <span>Total <b data-m-total>0</b></span>
+          <span>Available <b data-m-avail>0</b></span>
+          <span>Occupied <b data-m-occ>0</b></span>
+        </div>
+        <ul class="legend" aria-label="Map legend">
+          <li><span class="legend__swatch legend__swatch--free"></span>Available</li>
+          <li><span class="legend__swatch legend__swatch--taken"></span>Occupied</li>
+        </ul>
+      </div>
+      <div class="map-scroll map-dialog__map">
+        <div class="parking-map" id="live-map" aria-label="Live parking spots map"></div>
+      </div>
+      <p class="map-dialog__note">Updates automatically. Plate numbers are hidden for privacy. <a href="login.html">Log in</a> to add or check out vehicles.</p>
+    </section>
+  </div>
+
+  <!-- Pop-up rectangle that opens when "Submit Report" is clicked -->
+  <div class="report-modal" id="report-modal" hidden>
+    <div class="report-modal__backdrop" data-report-close></div>
+    <form class="report-form" id="report-form" role="dialog" aria-modal="true" aria-labelledby="report-form-title" novalidate>
+      <button type="button" class="report-form__close" data-report-close aria-label="Close">×</button>
+      <h2 id="report-form-title">Submit Report</h2>
+      <div class="field">
+        <label for="report-type">Type of report</label>
+        <select id="report-type" name="type"><option value="">Select a report type</option></select>
+        <span class="field-error" data-error-for="type"></span>
+      </div>
+      <div class="field">
+        <label for="report-description">Description</label>
+        <textarea id="report-description" name="description" rows="3" maxlength="300"
+                  placeholder="Example: Silver van blocking spot S12 in Area 1"></textarea>
+        <span class="field-meta"><span class="field-error" data-error-for="description"></span><span class="char-count">0/300</span></span>
+      </div>
+      <button type="submit" class="report-form__submit">Submit</button>
+    </form>
+  </div>
+
+
+  <!-- Scripts: core → models → components → page (order matters) -->
+  <script src="js/core/Component.js"></script>
+  <script src="js/core/Toast.js"></script>
+  <script src="js/core/FormValidator.js"></script>
+  <script src="js/models/Vehicle.js"></script>
+  <script src="js/models/ParkingSpot.js"></script>
+  <script src="js/models/ParkingArea.js"></script>
+  <script src="js/models/ParkingLot.js"></script>
+  <script src="js/models/ReportService.js"></script>
+  <script src="js/models/AuthService.js"></script>
+  <script src="js/components/ThemeToggle.js"></script>
+  <script src="js/components/Navbar.js"></script>
+  <script src="js/components/StatsPanel.js"></script>
+  <script src="js/components/AreaLayout.js"></script>
+  <script src="js/components/ParkingMap.js"></script>
+  <script src="js/components/ReportForm.js"></script>
+  <script src="js/pages/landing.js"></script>
+</body>
+</html>
